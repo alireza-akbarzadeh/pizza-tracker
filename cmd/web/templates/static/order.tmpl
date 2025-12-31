@@ -1,0 +1,220 @@
+Here are the complete, updated files with the fixed HTML structure, modern UI/UX, and the interactive side-by-side selection grids.
+
+```
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-gray-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{{template "title" .}} | SliceDash</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        @theme {
+            --color-brand-red: #f43f5e;
+            --color-brand-green: #10b981;
+            --color-brand-dark: #0f172a;
+        }
+
+        /* Fallback classes for rendering consistency */
+        .bg-brand-red { background-color: #f43f5e !important; }
+        .text-brand-red { color: #f43f5e !important; }
+        .bg-brand-dark { background-color: #0f172a !important; }
+        .text-brand-green { color: #10b981 !important; }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+
+<body class="h-full flex flex-col font-sans text-slate-900 selection:bg-rose-100 selection:text-rose-600">
+
+<nav class="glass-nav sticky top-0 z-50 border-b border-slate-200/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20 items-center">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='/'">
+                <div class="bg-brand-red p-2 rounded-xl rotate-0 group-hover:-rotate-12 transition-transform duration-300 shadow-lg shadow-rose-200">
+                    <i data-lucide="pizza" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-2xl font-black tracking-tight bg-gradient-to-r from-brand-dark to-slate-600 bg-clip-text text-transparent">SliceDash</span>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-1">
+                <a href="/" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-red hover:bg-rose-50 transition-all">Home</a>
+                <a href="/orders" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-brand-red hover:bg-rose-50 transition-all">My Orders</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-100">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Kitchen Live</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow">
+    <div class="container mx-auto px-4 py-12">
+        {{template "content" .}}
+    </div>
+</main>
+
+<footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 text-center text-slate-400 text-sm font-medium">
+        <p>&copy; 2025 SliceDash Engine. Baked with Go & Gin.</p>
+    </div>
+</footer>
+
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>
+{{end}}
+```
+
+
+```
+{{template "base" .}}
+
+{{define "title"}}Fresh Pizza Delivery{{end}}
+
+{{define "content"}}
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tight">Craving something <span class="text-brand-red">awesome?</span></h1>
+            <p class="text-slate-500 text-lg font-medium">Hand-stretched dough, premium ingredients, delivered hot.</p>
+        </div>
+
+        <form action="/new-order" method="POST" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Form Column -->
+            <div class="lg:col-span-2 space-y-6">
+
+                <!-- Delivery Card -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <h2 class="text-xl font-bold">Where should we send it?</h2>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="relative group">
+                            <label for="fullname" class="absolute -top-2 left-4 px-1 bg-white text-[10px] font-black uppercase tracking-widest text-slate-400 group-focus-within:text-brand-red transition-colors">Recipient Name</label>
+                            <input type="text" name="name" id="fullname" placeholder="John Doe" required
+                                   class="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl focus:border-brand-red focus:bg-white outline-none transition-all placeholder:text-slate-300">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="relative group">
+                                <label for="phone" class="absolute -top-2 left-4 px-1 bg-white text-[10px] font-black uppercase tracking-widest text-slate-400 group-focus-within:text-brand-red transition-colors">Phone Number</label>
+                                <input type="tel" name="phone" id="phone" placeholder="(555) 000-0000" required
+                                       class="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl focus:border-brand-red focus:bg-white outline-none transition-all placeholder:text-slate-300">
+                            </div>
+                            <div class="relative group">
+                                <label for="address" class="absolute -top-2 left-4 px-1 bg-white text-[10px] font-black uppercase tracking-widest text-slate-400 group-focus-within:text-brand-red transition-colors">Street Address</label>
+                                <input type="text" name="address" id="address" placeholder="123 Pizza Lane" required
+                                       class="w-full px-5 py-4 bg-slate-50 border-2 border-slate-50 rounded-2xl focus:border-brand-red focus:bg-white outline-none transition-all placeholder:text-slate-300">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customization Card -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+                            <i data-lucide="utensils" class="w-5 h-5"></i>
+                        </div>
+                        <h2 class="text-xl font-bold">Customize your slice</h2>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Size Selection Grid -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-4 tracking-wide">1. Select Size</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                {{range .PizzaSizes}}
+                                    <div class="relative">
+                                        <input type="radio" name="size" value="{{.}}" id="size-{{.}}" class="peer sr-only" required>
+                                        <label for="size-{{.}}" class="flex items-center justify-center py-4 border-2 border-slate-100 rounded-2xl cursor-pointer
+                                          hover:bg-rose-50 hover:border-brand-red/30 transition-all
+                                          peer-checked:border-brand-red peer-checked:bg-rose-50 peer-checked:ring-4 peer-checked:ring-brand-red/5
+                                          group">
+                                            <span class="text-xs font-bold text-slate-600 peer-checked:text-brand-red">{{.}}</span>
+                                        </label>
+                                    </div>
+                                {{end}}
+                            </div>
+                        </div>
+
+                        <!-- Type Selection Grid -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-4 tracking-wide">2. Choose Pizza Type</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                {{range .PizzaType}}
+                                    <div class="relative">
+                                        <input type="radio" name="pizza" value="{{.}}" id="type-{{.}}" class="peer sr-only" required>
+                                        <label for="type-{{.}}" class="flex items-center justify-between px-5 py-4 border-2 border-slate-100 rounded-2xl cursor-pointer
+                                          hover:bg-rose-50 hover:border-brand-red/30 transition-all
+                                          peer-checked:border-brand-red peer-checked:bg-rose-50 peer-checked:ring-4 peer-checked:ring-brand-red/5
+                                          group">
+                                            <span class="text-sm font-bold text-slate-600 peer-checked:text-brand-red">{{.}}</span>
+                                            <i data-lucide="circle-check" class="w-5 h-5 text-brand-red opacity-0 peer-checked:opacity-100 transition-all transform scale-75 peer-checked:scale-100"></i>
+                                        </label>
+                                    </div>
+                                {{end}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-brand-dark rounded-3xl p-8 text-white sticky top-28 shadow-2xl shadow-slate-300">
+                    <h3 class="text-xl font-bold mb-8 flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-red"></i>
+                        Your Order
+                    </h3>
+
+                    <div class="space-y-6 mb-10">
+                        <div class="flex justify-between items-center py-3 border-b border-slate-700/50">
+                            <span class="text-slate-400 text-sm font-medium">Standard Delivery</span>
+                            <span class="font-bold text-brand-green tracking-wider">FREE</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-500 uppercase font-black tracking-widest mb-2">Estimated Arrival</p>
+                            <p class="text-xl font-bold">25 - 35 Minutes</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-red hover:bg-rose-600 text-white font-black py-5 rounded-2xl transition-all active:scale-[0.98] flex items-center justify-center gap-3 shadow-xl shadow-rose-900/20">
+                        Place Order
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+
+                    <div class="mt-8 flex items-center justify-center gap-2 text-slate-500">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span class="text-[11px] font-medium uppercase tracking-tighter">Secure Checkout</span>
+                    </div>
+
+                    <p class="text-center text-slate-600 text-[10px] mt-6 leading-relaxed">By placing order you agree to our <br> delicious terms of service.</p>
+                </div>
+            </div>
+        </form>
+    </div>
+{{end}}
+```
